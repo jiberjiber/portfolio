@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js">
+<!--<![endif]-->
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Evan Boswood</title>
+    <meta name="description" content="Professional portfolio for Evan Boswood" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- UIkit CSS -->
+    
+    <link rel="stylesheet" href="./assets/css/uikit.css">
+
+    <!-- UIkit JS -->
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.5.4/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.5.4/dist/js/uikit-icons.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    
+
+    <!-- Font-Awesome 6 -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.13.1/css/all.css"
+        integrity="sha384-xxzQGERXS00kBmZW/6qxqJPyxW3UR0BPsL4c8ILaIWXva5kFi7TxkIIaMiKtqV1Q" crossorigin="anonymous">
+</head>
+
+<body>
+    <!--[if lt IE 7]>
+      <p class="browsehappy">
+        You are using an <strong>outdated</strong> browser. Please
+        <a href="#">upgrade your browser</a> to improve your experience.
+      </p>
+    <![endif]-->
+
+    <!-- Main page content -->
+    <!-- Left Nav -->
+    <div id="navSection" uk-offcanvas="overlay: true;">
+        <div class="uk-offcanvas-bar">
+            <a href="#navSection" uk-toggle><i class="far fa-times-circle"></i></a>
+            <h1 class="logo uk-align-center">
+                <a href="#">
+                    <span class="authorImage"></span>
+                </a>
+                <br>
+                Evan Boswood
+            </h1>
+            <ul class="uk-nav uk-nav-default">
+                <li id="homeBtn" class="uk-parent">
+                    <a class="navBtn" uk-toggle="#navSection" data-tab="home">Home</a>
+                </li>
+                <li id="productionBtn" class="uk-parent">
+                    <a class="navBtn" uk-toggle="#navSection" data-tab="production">Live Event Portfolio</a>
+                </li>
+                <li class="uk-parent">
+                    <a href="mailto:evan@boswood.net">Contact</a>
+                </li>
+            </ul>
+            <div class="nav-footer">
+                <a class="uk-button uk-button-large uk-button-primary" target="_blank" href="./assets/files/Resume2022.pdf" download>Download my Resume <i
+                        class="fas fa-cloud-download-alt"></i></a>
+            </div>
+        </div>
+    </div>
+
+<div id="pageContainer" class="darker">
+    <div id="home" class="uk-child-width-expand@s uk-margin-remove-top uk-background-secondary" uk-grid>
+        <a href="#navSection" id="hamburger" class="uk-float-left uk-position-fixed" style="z-index: 10;" uk-toggle><i
+                class="fas fa-bars fa-4x icon-light"></i></a>
+        <!-- Center Carousel -->
+        <div id="" uk-slideshow="autoplay: true; pause-on-hover: true; animation: fade;">
+            
+            <ul class="uk-slideshow-items" uk-height-viewport="expand: true">
+                <li><img src="./assets/img/mk4.jpg" alt="" uk-cover></li>
+                <li><img src="./assets/img/4b2-min.jpg" alt="" uk-cover></li>
+                <li><img src="./assets/img/wax3.jpg" alt="" uk-cover></li>
+                <li><img src="./assets/img/mk2.jpg" alt="" uk-cover></li>
+                <li><img src="./assets/img/trampa2.jpeg" alt="" uk-cover></li>
+                <li><img src="./assets/img/shaq2.jpg" alt="" uk-cover></li>
+            </ul>
+        </div>
+
+        <!-- Right Greeting -->
+        <div class="uk-margin-auto uk-position-center uk-light uk-background-secondary uk-display-block uk-padding uk-blend-hard-light uk-border-rounded">
+                <h1 class="uk-margin-small-bottom uk-margin-remove-top greetingHeader uk-flex uk-flex-center">Evan Boswood</h1>
+                <span class="subheading uk-flex uk-flex-center">Live Production Programmer, Technician, and Operator</span>
+                <ul class="social-list uk-flex uk-flex-center">
+                    <li class="social-item"><a href="https://www.instagram.com/bozzywood/" target="_blank"><i
+                        class="fab fa-instagram fa-3x"></i></a></li>
+                    <li class="social-item"><a href="https://www.facebook.com/evan.boswood.39" target="_blank"><i
+                                class="fab fa-facebook-f fa-3x"></i></a></li>
+                </ul>
+        </div>
+    </div>
+
+    <!-- End Main Page Content -->
+
+
+    <!-- Begin Web Dev Portfolio 
+    <div id="webDev" class="uk-margin-remove-top uk-background-secondary uk-light uk-height-viewport" uk-grid>
+        <a href="#navSection" id="hamburger" class="uk-float-left uk-position-fixed uk-margin-small"
+            style="z-index: 10;" uk-toggle><i class="fas fa-bars fa-4x icon-dark"></i></a>
+        <div class="uk-width-1-1@s uk-text-center uk-margin-auto-vertical uk-padding">
+            <h1 class="uk-heading-medium">Web Development Portfolio</h1>
+            <p>An assortment of things I've created</p>
+        </div>
+
+        
+        <div class="uk-width-1-4@s uk-padding uk-text-center">
+            <a href="http://allumeliveproductions.com/" target="_blank">
+                <img class="uk-border-rounded" src="./assets/img/allume2019.gif" alt="Allume Website" uk-img>
+            </a>
+			<p class="uk-text-italic">Allume Live Productions Website</p>
+			<a href="https://github.com/jiberjiber/allumeWeb2019" class="uk-text-italic" target="_blank">GitHub Repo</a>
+        </div>
+        <div class="uk-width-1-4@s uk-padding uk-text-center">
+            <a href="https://dog-date.herokuapp.com/" target="_blank">
+                <img class="uk-border-rounded" src="./assets/img/dogdate.jpg" alt="Dog Date" uk-img>
+            </a>
+			<p class="uk-text-italic">Dog Date <span class="newAccent">*v2.0.0</span></p>
+			<a href="https://github.com/jiberjiber/dog-date" class="uk-text-italic" target="_blank">GitHub Repo</a>
+        </div>
+        <div class="uk-width-1-4@s uk-padding uk-text-center">
+            <a href="https://jiberjiber.github.io/password-generator/" target="_blank">
+                <img class="uk-border-rounded" src="./assets/img/pwdgen.png" alt="Password Generator" uk-img>
+            </a>
+			<p class="uk-text-italic">Password Generator</p>
+			<a href="https://github.com/jiberjiber/password-generator" class="uk-text-italic" target="_blank">GitHub Repo</a>
+        </div>
+        <div class="uk-width-1-4@s uk-padding uk-text-center">
+            <a href="http://www.taskflow.center/" target="_blank">
+                <img class="uk-border-rounded" src="./assets/img/taskflow.png" alt="TaskFlow" uk-img>
+            </a>
+			<p class="uk-text-italic">TaskFlow</p>
+			<a href="https://github.com/jiberjiber/TaskFlow" class="uk-text-italic" target="_blank">GitHub Repo</a>
+        </div>
+
+        
+        <div class="uk-width-1-4@s uk-padding uk-text-center">
+            <a href="https://jiberjiber.github.io/workday-scheduler/" target="_blank">
+                <img class="uk-border-rounded" src="./assets/img/daysched.png" alt="Day Planner" uk-img>
+            </a>
+			<p class="uk-text-italic">Day Planner</p>
+			<a href="https://github.com/jiberjiber/workday-scheduler" class="uk-text-italic" target="_blank">GitHub Repo</a>
+        </div>
+        <div class="uk-width-1-4@s uk-padding uk-text-center">
+            <a href="https://jiberjiber.github.io/weather-dashboard/" target="_blank">
+                <img class="uk-border-rounded" src="./assets/img/weather.png" alt="Weather Dashboard" uk-img>
+            </a>
+			<p class="uk-text-italic">Weather Dashboard</p>
+			<a href="https://github.com/jiberjiber/weather-dashboard" class="uk-text-italic" target="_blank">GitHub Repo</a>
+        </div>
+        <div class="uk-width-1-4@s uk-padding uk-text-center">
+            <a href="https://jiberjiber.github.io/RPS_JS/" target="_blank">
+                <img class="uk-border-rounded" src="./assets/img/rps.png" alt="Javascript Rock Paper Scissors" uk-img>
+            </a>
+			<p class="uk-text-italic">Javascript Rock/Paper/Scissors</p>
+			<a href="https://github.com/jiberjiber/RPS_JS" class="uk-text-italic" target="_blank">GitHub Repo</a>
+        </div>
+        <div class="uk-width-1-4@s uk-padding uk-text-center">
+            <a href="https://jiberjiber.github.io/bootcamp-portfolio/" target="_blank">
+                <img class="uk-border-rounded" src="./assets/img/portfolio.jpg" alt="Professional Portfolio" uk-img>
+            </a>
+			<p class="uk-text-italic">This Portfolio</p>
+			<a href="https://github.com/jiberjiber/portfolio" class="uk-text-italic" target="_blank">GitHub Repo</a>
+        </div>
+    </div>
+    End Web Dev Portfolio -->
+
+
+    <!-- Begin Production Portfolio -->
+    <div id="production" class="uk-margin-remove-top uk-background-secondary uk-height-viewport uk-light">
+        <a href="#navSection" id="hamburger" class="uk-float-left uk-position-fixed uk-margin-small uk-light" uk-toggle><i class="fas fa-bars fa-4x icon-dark"></i></a>
+        <div class="uk-width-1-1@s uk-text-center uk-padding">
+            <h1 class="uk-heading-medium uk-light">Lighting, Visuals, and Laser</h1>
+            <div class="uk-child-width-expand@s uk-text-center uk-child-width-1-2@s uk-child-width-1-3@m" uk-grid>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/mk4.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/mk5.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/wax1.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/wax4.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/hb1-min.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/4b3-min.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/4b2-min.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/meduza8-min.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/wax3.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/mk3.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/mk4.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/shaq3.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/mk1.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/meduza4-min.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/shaq1.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/wax2.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/meduza3-min.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/op2-min.jpeg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/meduza2-min.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/4b1-min.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/trampa3.jpeg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/mk2.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/meduza5-min.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/op1-min.jpeg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/jinx1-min.jpeg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/trampa2.jpeg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/shaq2.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/meduza7-min.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/trampa1.jpeg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/meduza6-min.jpg" alt="" ></div>
+                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/trampa4.jpeg" alt="" ></div>
+            </div>
+        </div>
+    </div>
+    <!-- End Production Portfolio -->
+</div>
+
+
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="./assets/js/pageControl.js"></script>
+</body>
+
+</html>

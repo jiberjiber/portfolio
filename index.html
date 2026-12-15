@@ -1,224 +1,353 @@
 <!DOCTYPE html>
-<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
-<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
-<!--[if gt IE 8]><!-->
-<html class="no-js">
-<!--<![endif]-->
-
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <title>Evan Boswood</title>
-    <meta name="description" content="Professional portfolio for Evan Boswood" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evan Boswood: Production design and technical direction</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0e0d0c">
 
-    <!-- UIkit CSS -->
-    
-    <link rel="stylesheet" href="./assets/css/uikit.css">
+<meta name="robots" content="noimageindex">
+<meta name="description" content="Production designer, technical director, and production manager for live electronic music. The Concourse Project and Seismic Dance Event, Austin, Texas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<!--
+  TO SWAP IN REAL MEDIA: inside any <div class="frame ..."> replace the <div class="ph">...</div>
+  with <img class="shot" src="assets/your-file.jpg" alt="Describe the image">.
+  Hero: same idea, replace the .ph inside <section class="hero">.
+-->
+<style>
+:root{--bg:#0e0d0c;--panel:#181716;--ink:#faf9f5;--dim:#a09d94;--plot:#2b2927;--grid:#211f1e;--red:#d2493f;--crimson:#cf2f4a;--design:var(--red);--manage:var(--crimson);--w:min(1240px,100% - 2*clamp(20px,4vw,56px))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+::selection{background:var(--design);color:var(--ink)}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.in{width:var(--w);margin-inline:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--design);outline-offset:3px}
+h1,h2,h3{font-weight:800;font-stretch:125%;line-height:1;letter-spacing:-.02em}
 
-    <!-- UIkit JS -->
-    <script src="https://cdn.jsdelivr.net/npm/uikit@3.5.4/dist/js/uikit.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/uikit@3.5.4/dist/js/uikit-icons.min.js"></script>
+header{position:sticky;top:0;z-index:9;background:rgba(14,13,12,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--plot)}
+header .in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;min-height:64px}
+.name{font-weight:800;font-stretch:125%;text-decoration:none}
+nav{display:flex;gap:clamp(16px,3vw,36px)}
+nav a{text-decoration:none;color:var(--dim);padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--ink);border-color:var(--crimson)}
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="./assets/css/style.css" />
-    
+.frame{position:relative;background:var(--panel);overflow:hidden}
+.r169{aspect-ratio:16/9}.r32{aspect-ratio:3/2}.r45{aspect-ratio:4/5}
+.shot{display:block;width:100%;height:100%;object-fit:cover}
+.ph{width:100%;height:100%;display:flex;align-items:flex-end;padding:12px;font-size:.8rem;color:var(--dim);border:1px solid var(--plot);
+background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/32px 32px,var(--panel)}
 
-    <!-- Font-Awesome 6 -->
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.13.1/css/all.css"
-        integrity="sha384-xxzQGERXS00kBmZW/6qxqJPyxW3UR0BPsL4c8ILaIWXva5kFi7TxkIIaMiKtqV1Q" crossorigin="anonymous">
+.hero{position:relative;overflow:hidden;min-height:calc(100svh - 64px);display:grid;align-items:end;border-bottom:1px solid var(--plot)}
+.hero .ph{position:absolute;inset:0;width:auto;height:auto;border:0}
+.hero .shot{position:absolute;inset:0;object-position:50% 25%}
+picture{display:contents}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0,var(--bg) 4%,transparent 62%);pointer-events:none}
+.hero .in{position:relative;z-index:1;padding-block:clamp(40px,9vh,104px)}
+.hero h1{font-size:clamp(2.2rem,6vw,5rem)}
+.roles{list-style:none;margin-top:20px}
+.roles li{padding:2px 0}
+.proj{display:flex;flex-wrap:wrap;gap:8px 32px}
+.hero p{max-width:54ch;margin-top:28px;color:var(--dim);font-size:1.1rem}
+@media(prefers-reduced-motion:no-preference){.hero h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(24px)}}}
+
+section{padding-block:clamp(64px,10vw,120px);border-bottom:1px solid var(--plot)}
+.hero{padding-block:0}
+h2{font-size:clamp(2rem,4.6vw,3.8rem);max-width:16ch}
+.lede{max-width:58ch;color:var(--dim);margin-top:20px;font-size:1.1rem}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin-top:48px;align-items:start}
+.pair a{display:block;text-decoration:none}
+.pair h3{font-size:clamp(1.4rem,2.4vw,2rem);margin:18px 0 8px}
+.pair p{color:var(--dim);max-width:44ch}
+.pair a:hover h3{text-decoration:underline;text-decoration-color:var(--crimson);text-underline-offset:6px}
+
+.key{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:32px;color:var(--dim)}
+.d i,.m i,.t i{display:inline-block;width:10px;height:10px;margin-right:8px}
+.d i{background:var(--design)}.m i{background:var(--manage)}.t i{background:var(--ink)}
+
+.sched{margin-top:40px;border-top:1px solid var(--plot)}
+.row{display:grid;grid-template-columns:5.5rem 1fr minmax(260px,46%);gap:clamp(16px,3vw,40px);align-items:center;padding-block:24px;border-bottom:1px solid var(--plot)}
+.ed{font-weight:800;font-stretch:125%;font-size:clamp(2rem,4vw,3.2rem);line-height:1}
+.row ul{list-style:none}
+.row li{padding:2px 0}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,40px);margin-top:48px}
+.three h3{font-size:1.5rem;margin:16px 0 8px}
+.three p{color:var(--dim)}
+.cols>div{border-left:1px solid var(--plot);padding-left:20px}
+.cols h3{font-size:1.3rem;margin:0 0 12px}
+.lead{margin-top:36px;font-size:1.1rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;margin-top:48px}
+.split p+p{margin-top:16px}
+.note{color:var(--dim);font-style:italic}
+
+footer{padding-block:48px;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a:hover{color:var(--ink)}
+.r21{aspect-ratio:21/9}
+.wide .shot{object-position:50% 25%}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,28px);margin-top:48px}
+figcaption{margin-top:10px;color:var(--dim)}
+.three figure+figure{margin-top:20px}
+.wide{margin-top:40px}
+.sub{font-size:clamp(1.4rem,2.4vw,2rem);margin-top:clamp(56px,8vw,96px)}
+.sub+.wide{margin-top:24px}
+.row.r2{grid-template-columns:1fr minmax(260px,46%)}
+.r2 h3{font-size:clamp(1.3rem,2.4vw,2rem)}
+@media(max-width:760px){.pair,.row,.row.r2,.three,.split{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}.row .frame{max-width:420px}}
+img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}
+@media(max-aspect-ratio:4/5){.hero{min-height:0;aspect-ratio:4/5}}
+.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.show img.on{opacity:1}
+.show img.p{object-fit:contain}
+.show .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:52px;height:52px;border:0;background:var(--red);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:.9;box-shadow:0 2px 14px rgba(0,0,0,.45);transition:opacity .2s,background .2s}
+.show .nav.prev{left:14px}.show .nav.next{right:14px}
+.show:hover .nav,.show .nav:focus-visible{opacity:1}
+.show .nav:hover{background:var(--crimson)}
+.show .nav svg{width:22px;height:22px}
+@media(max-width:560px){.show .nav{width:44px;height:44px}.show .nav svg{width:18px;height:18px}}
+@media(prefers-reduced-motion:reduce){.show img{transition:none}}
+
+/* ---- scroll experience ---- */
+#bar{position:fixed;top:0;left:0;right:0;height:2px;background:var(--red);transform-origin:0 50%;transform:scaleX(var(--sp,0));z-index:30;pointer-events:none}
+.hero .shot{transform:scale(calc(1.04 + var(--hp,0)*.1));will-change:transform}
+.hero .in{opacity:calc(1 - var(--hp,0)*1.3);transform:translateY(calc(var(--hp,0)*-48px))}
+.steps{position:relative;margin-top:48px}
+.step{display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,4vw,72px);align-items:center;margin-bottom:64px}
+.step ul{list-style:none}
+.step li{padding:2px 0}
+.step .ed{font-size:clamp(4.5rem,12vw,10rem);line-height:.9}
+.step .stage{margin:14px 0 18px;color:var(--dim);font-size:1.15rem}
+.step h3{font-size:clamp(2rem,5vw,4.5rem);line-height:1.02}
+.step h3 i{width:.2em;height:.2em;margin-right:.3em}
+.step .media .frame{aspect-ratio:3/2}
+.ctr,.trig{display:none}
+.js .steps{--dwell:60svh;height:calc(var(--n)*85svh + var(--dwell))}
+.js .trig:last-child{height:calc(85svh + var(--dwell))}
+.js .pin{position:sticky;top:var(--hh,64px);height:calc(100svh - var(--hh,64px));display:grid;align-items:center}
+.js .step{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+.js .step.on{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s}
+.js .step .media{transform:scale(.95);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .step.on .media{transform:none}
+.js .ctr{display:block;position:absolute;left:0;bottom:20px;color:var(--dim)}
+.js .ctr b{color:var(--ink);font-weight:800;font-stretch:125%}
+.js .trig{display:block;position:absolute;left:0;width:100%;height:85svh;top:calc(var(--i)*85svh);pointer-events:none}
+.js .rv .frame{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in .frame{clip-path:inset(0)}
+@media(max-width:760px){.step{grid-template-columns:1fr;gap:18px}.step .media{order:-1}}
+@media(max-width:560px){nav{gap:16px;font-size:.85rem}nav a{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){
+  .hero .shot{transform:none}.hero .in{opacity:1;transform:none}
+  .js .steps{height:auto}.js .pin{position:static;height:auto;display:block}.js .trig,.js .ctr{display:none}
+  .js .step{opacity:1;visibility:visible;margin-bottom:64px;transition:none}.js .step .media{transform:none;transition:none}
+  .js .rv .frame{clip-path:none;transition:none}
+}
+</style>
 </head>
-
 <body>
-    <!--[if lt IE 7]>
-      <p class="browsehappy">
-        You are using an <strong>outdated</strong> browser. Please
-        <a href="#">upgrade your browser</a> to improve your experience.
-      </p>
-    <![endif]-->
 
-    <!-- Main page content -->
-    <!-- Left Nav -->
-    <div id="navSection" uk-offcanvas="overlay: true;">
-        <div class="uk-offcanvas-bar">
-            <a href="#navSection" uk-toggle><i class="far fa-times-circle"></i></a>
-            <h1 class="logo uk-align-center">
-                <a href="#">
-                    <span class="authorImage"></span>
-                </a>
-                <br>
-                Evan Boswood
-            </h1>
-            <ul class="uk-nav uk-nav-default">
-                <li id="homeBtn" class="uk-parent">
-                    <a class="navBtn" uk-toggle="#navSection" data-tab="home">Home</a>
-                </li>
-                <li id="productionBtn" class="uk-parent">
-                    <a class="navBtn" uk-toggle="#navSection" data-tab="production">Live Event Portfolio</a>
-                </li>
-                <li class="uk-parent">
-                    <a href="mailto:evan@boswood.net">Contact</a>
-                </li>
-            </ul>
-            <div class="nav-footer">
-                <a class="uk-button uk-button-large uk-button-primary" target="_blank" href="./assets/files/Resume2022.pdf" download>Download my Resume <i
-                        class="fas fa-cloud-download-alt"></i></a>
-            </div>
-        </div>
+<div id="bar"></div>
+<header>
+  <div class="in">
+    <a class="name" href="#top">Evan Boswood</a>
+    <nav aria-label="Main">
+      <a href="#concourse">The Concourse Project</a>
+      <a href="#seismic">Seismic Dance Event</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="assets/hero-portrait.jpg"><img class="shot" src="assets/hero.jpg" alt="Red-lit overhead structure with a mirror ball and beams above the crowd" fetchpriority="high"></picture>
+  <div class="in">
+    <h1>Production designer<br>Technical director<br>Production manager</h1>
+    <p class="proj"><span>The Concourse Project</span><span>Seismic Dance Event</span></p>
+  </div>
+</section>
+
+<section id="work">
+  <div class="in">
+    <h2>Projects</h2>
+    <div class="pair">
+      <a href="#concourse">
+        <div class="frame r32"><img class="shot" src="assets/tcp-02.jpg" alt="Overhead structure with LED video panels in cool white and purple" loading="lazy"></div>
+        <h3>The Concourse Project</h3>
+      </a>
+      <a href="#seismic">
+        <div class="frame r32"><img class="shot" src="assets/sde5-02.jpg" alt="Blue laser fan and a white light column over the Volcano stage" loading="lazy"></div>
+        <h3>Seismic Dance Event</h3>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="concourse">
+  <div class="in">
+    <h2>The Concourse Project</h2>
+    <div class="frame r21 wide show" role="group" aria-label="The Concourse Project photos"><img class="on" src="assets/tcp-01.jpg" alt="Overhead structure with LED video panels over the crowd, lit in orange"><img src="assets/tcp-02.jpg" alt="Overhead structure with LED video panels in cool white and purple" aria-hidden="true" loading="lazy"><img src="assets/tcp-03.jpg" alt="Overhead structure in cool white and teal with a beam crossing the room" aria-hidden="true" loading="lazy"><img src="assets/tcp-04.jpg" alt="Red-lit structure with a mirror ball above the crowd" aria-hidden="true" loading="lazy"><img src="assets/tcp-05.jpg" alt="Red room with yellow beams under the overhead structure" aria-hidden="true" loading="lazy"><img src="assets/tcp-06.jpg" alt="Amber and green beams under the overhead structure" aria-hidden="true" loading="lazy"><img src="assets/tcp-07.jpg" alt="Blue light on the overhead structure over the crowd" aria-hidden="true" loading="lazy"><img src="assets/tcp-08.jpg" alt="Red and orange light on the overhead structure and mirror balls" aria-hidden="true" loading="lazy"><img src="assets/tcp-09.jpg" alt="Cyan and white light on the overhead structure" aria-hidden="true" loading="lazy"><img src="assets/tcp-10.jpg" alt="Teal and blue light on the overhead structure" aria-hidden="true" loading="lazy"><img src="assets/sde5-08.jpg" alt="Overhead truss and fixtures lighting the crowd in cool white" aria-hidden="true" loading="lazy"><img src="assets/sde9-03.jpg" alt="A diamond of red light outlined in the overhead truss" aria-hidden="true" loading="lazy"><img src="assets/sde6-01.jpg" alt="Wide view of the stage from the back of the room, with an LED back wall and green side panels" aria-hidden="true" loading="lazy"></div>
+    <div class="four">
+      <figure class="rv"><div class="frame r32"><img class="shot" src="assets/sde5-01.jpg" alt="Wide view of the stage with curved truss spans, a white beam column, and the LED riser" loading="lazy"></div></figure>
+      <figure class="rv"><div class="frame r32"><img class="shot" src="assets/sde6-02.jpg" alt="Red lasers and vertical LED panels flanking the stage" loading="lazy"></div></figure>
+      <figure class="rv"><div class="frame r32"><img class="shot" src="assets/v8-03.jpg" alt="A grid of white LED lines above the stage, with circular logo discs on each side" loading="lazy"></div></figure>
+      <figure class="rv"><div class="frame r32"><img class="shot" src="assets/sde9-01.jpg" alt="Red-lit overhead structure with mirror balls and light bars above the crowd" loading="lazy"></div></figure>
+    </div>
+    <h3 class="sub">Outdoor events</h3>
+    <div class="frame r169 wide show" role="group" aria-label="Outdoor event photos"><img class="on" src="assets/sv-01.jpg" alt="Wide night view of the outdoor stage with four tall white LED towers"><img class="p" src="assets/sv-02.jpg" alt="Portrait view of the outdoor stage in red haze with crossed light beams" aria-hidden="true" loading="lazy"><img src="assets/sv-03.jpg" alt="Crowd with hands raised in front of the outdoor stage in orange and red haze" aria-hidden="true" loading="lazy"><img src="assets/sv-04.jpg" alt="Blue haze and bright white towers over a packed crowd" aria-hidden="true" loading="lazy"><img src="assets/sv-05.jpg" alt="Outdoor stage with blue haze and patterned video panels" aria-hidden="true" loading="lazy"><img src="assets/sv-06.jpg" alt="Outdoor stage in warm haze with round video discs and a crossed-line screen" aria-hidden="true" loading="lazy"><img src="assets/sv-07.jpg" alt="Side view of the outdoor stage with white haze and a video screen" aria-hidden="true" loading="lazy"><img class="p" src="assets/sv-08.jpg" alt="Portrait view of the outdoor stage glowing orange through haze" aria-hidden="true" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="seismic">
+  <div class="in">
+    <h2>Seismic Dance Event</h2>
+    <div class="key">
+      <span class="d"><i></i>Production design</span>
+      <span class="m"><i></i>Production management</span>
     </div>
 
-<div id="pageContainer" class="darker">
-    <div id="home" class="uk-child-width-expand@s uk-margin-remove-top uk-background-secondary" uk-grid>
-        <a href="#navSection" id="hamburger" class="uk-float-left uk-position-fixed" style="z-index: 10;" uk-toggle><i
-                class="fas fa-bars fa-4x icon-light"></i></a>
-        <!-- Center Carousel -->
-        <div id="" uk-slideshow="autoplay: true; pause-on-hover: true; animation: fade;">
-            
-            <ul class="uk-slideshow-items" uk-height-viewport="expand: true">
-                <li><img src="./assets/img/mk4.jpg" alt="" uk-cover></li>
-                <li><img src="./assets/img/4b2-min.jpg" alt="" uk-cover></li>
-                <li><img src="./assets/img/wax3.jpg" alt="" uk-cover></li>
-                <li><img src="./assets/img/mk2.jpg" alt="" uk-cover></li>
-                <li><img src="./assets/img/trampa2.jpeg" alt="" uk-cover></li>
-                <li><img src="./assets/img/shaq2.jpg" alt="" uk-cover></li>
-            </ul>
-        </div>
-
-        <!-- Right Greeting -->
-        <div class="uk-margin-auto uk-position-center uk-light uk-background-secondary uk-display-block uk-padding uk-blend-hard-light uk-border-rounded">
-                <h1 class="uk-margin-small-bottom uk-margin-remove-top greetingHeader uk-flex uk-flex-center">Evan Boswood</h1>
-                <span class="subheading uk-flex uk-flex-center">Live Production Programmer, Technician, and Operator</span>
-                <ul class="social-list uk-flex uk-flex-center">
-                    <li class="social-item"><a href="https://www.instagram.com/bozzywood/" target="_blank"><i
-                        class="fab fa-instagram fa-3x"></i></a></li>
-                    <li class="social-item"><a href="https://www.facebook.com/evan.boswood.39" target="_blank"><i
-                                class="fab fa-facebook-f fa-3x"></i></a></li>
-                </ul>
-        </div>
-    </div>
-
-    <!-- End Main Page Content -->
-
-
-    <!-- Begin Web Dev Portfolio 
-    <div id="webDev" class="uk-margin-remove-top uk-background-secondary uk-light uk-height-viewport" uk-grid>
-        <a href="#navSection" id="hamburger" class="uk-float-left uk-position-fixed uk-margin-small"
-            style="z-index: 10;" uk-toggle><i class="fas fa-bars fa-4x icon-dark"></i></a>
-        <div class="uk-width-1-1@s uk-text-center uk-margin-auto-vertical uk-padding">
-            <h1 class="uk-heading-medium">Web Development Portfolio</h1>
-            <p>An assortment of things I've created</p>
-        </div>
-
-        
-        <div class="uk-width-1-4@s uk-padding uk-text-center">
-            <a href="http://allumeliveproductions.com/" target="_blank">
-                <img class="uk-border-rounded" src="./assets/img/allume2019.gif" alt="Allume Website" uk-img>
-            </a>
-			<p class="uk-text-italic">Allume Live Productions Website</p>
-			<a href="https://github.com/jiberjiber/allumeWeb2019" class="uk-text-italic" target="_blank">GitHub Repo</a>
-        </div>
-        <div class="uk-width-1-4@s uk-padding uk-text-center">
-            <a href="https://dog-date.herokuapp.com/" target="_blank">
-                <img class="uk-border-rounded" src="./assets/img/dogdate.jpg" alt="Dog Date" uk-img>
-            </a>
-			<p class="uk-text-italic">Dog Date <span class="newAccent">*v2.0.0</span></p>
-			<a href="https://github.com/jiberjiber/dog-date" class="uk-text-italic" target="_blank">GitHub Repo</a>
-        </div>
-        <div class="uk-width-1-4@s uk-padding uk-text-center">
-            <a href="https://jiberjiber.github.io/password-generator/" target="_blank">
-                <img class="uk-border-rounded" src="./assets/img/pwdgen.png" alt="Password Generator" uk-img>
-            </a>
-			<p class="uk-text-italic">Password Generator</p>
-			<a href="https://github.com/jiberjiber/password-generator" class="uk-text-italic" target="_blank">GitHub Repo</a>
-        </div>
-        <div class="uk-width-1-4@s uk-padding uk-text-center">
-            <a href="http://www.taskflow.center/" target="_blank">
-                <img class="uk-border-rounded" src="./assets/img/taskflow.png" alt="TaskFlow" uk-img>
-            </a>
-			<p class="uk-text-italic">TaskFlow</p>
-			<a href="https://github.com/jiberjiber/TaskFlow" class="uk-text-italic" target="_blank">GitHub Repo</a>
-        </div>
-
-        
-        <div class="uk-width-1-4@s uk-padding uk-text-center">
-            <a href="https://jiberjiber.github.io/workday-scheduler/" target="_blank">
-                <img class="uk-border-rounded" src="./assets/img/daysched.png" alt="Day Planner" uk-img>
-            </a>
-			<p class="uk-text-italic">Day Planner</p>
-			<a href="https://github.com/jiberjiber/workday-scheduler" class="uk-text-italic" target="_blank">GitHub Repo</a>
-        </div>
-        <div class="uk-width-1-4@s uk-padding uk-text-center">
-            <a href="https://jiberjiber.github.io/weather-dashboard/" target="_blank">
-                <img class="uk-border-rounded" src="./assets/img/weather.png" alt="Weather Dashboard" uk-img>
-            </a>
-			<p class="uk-text-italic">Weather Dashboard</p>
-			<a href="https://github.com/jiberjiber/weather-dashboard" class="uk-text-italic" target="_blank">GitHub Repo</a>
-        </div>
-        <div class="uk-width-1-4@s uk-padding uk-text-center">
-            <a href="https://jiberjiber.github.io/RPS_JS/" target="_blank">
-                <img class="uk-border-rounded" src="./assets/img/rps.png" alt="Javascript Rock Paper Scissors" uk-img>
-            </a>
-			<p class="uk-text-italic">Javascript Rock/Paper/Scissors</p>
-			<a href="https://github.com/jiberjiber/RPS_JS" class="uk-text-italic" target="_blank">GitHub Repo</a>
-        </div>
-        <div class="uk-width-1-4@s uk-padding uk-text-center">
-            <a href="https://jiberjiber.github.io/bootcamp-portfolio/" target="_blank">
-                <img class="uk-border-rounded" src="./assets/img/portfolio.jpg" alt="Professional Portfolio" uk-img>
-            </a>
-			<p class="uk-text-italic">This Portfolio</p>
-			<a href="https://github.com/jiberjiber/portfolio" class="uk-text-italic" target="_blank">GitHub Repo</a>
-        </div>
-    </div>
-    End Web Dev Portfolio -->
-
-
-    <!-- Begin Production Portfolio -->
-    <div id="production" class="uk-margin-remove-top uk-background-secondary uk-height-viewport uk-light">
-        <a href="#navSection" id="hamburger" class="uk-float-left uk-position-fixed uk-margin-small uk-light" uk-toggle><i class="fas fa-bars fa-4x icon-dark"></i></a>
-        <div class="uk-width-1-1@s uk-text-center uk-padding">
-            <h1 class="uk-heading-medium uk-light">Lighting, Visuals, and Laser</h1>
-            <div class="uk-child-width-expand@s uk-text-center uk-child-width-1-2@s uk-child-width-1-3@m" uk-grid>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/mk4.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/mk5.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/wax1.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/wax4.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/hb1-min.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/4b3-min.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/4b2-min.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/meduza8-min.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/wax3.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/mk3.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/mk4.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/shaq3.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/mk1.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/meduza4-min.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/shaq1.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/wax2.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/meduza3-min.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/op2-min.jpeg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/meduza2-min.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/4b1-min.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/trampa3.jpeg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/mk2.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/meduza5-min.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/op1-min.jpeg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/jinx1-min.jpeg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/trampa2.jpeg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/shaq2.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/meduza7-min.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/trampa1.jpeg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/meduza6-min.jpg" alt="" ></div>
-                <div class="uk-width-1-3@m uk-width-1-2@s"><img src="./assets/img/trampa4.jpeg" alt="" ></div>
-            </div>
-        </div>
-    </div>
-    <!-- End Production Portfolio -->
+    <div class="steps" style="--n:8">
+<div class="pin">
+<div class="step on">
+<div class="copy"><div class="ed">5.0</div><p class="stage">Volcano</p><ul>
+          <li class="m"><i></i>Volcano production lead</li>
+          <li class="m"><i></i>Festival production lead</li>
+        </ul></div>
+<div class="media"><div class="frame r169 show" role="group" aria-label="Volcano 5.0 photos"><img class="on" src="assets/sde5-01.jpg" alt="Wide view of the Volcano stage with curved truss spans, a white beam column, and the LED riser"><img src="assets/sde5-02.jpg" alt="Blue laser fan and a white light column over the Volcano stage" aria-hidden="true" loading="lazy"><img src="assets/sde5-03.jpg" alt="LED riser with wave video content framed by truss" aria-hidden="true" loading="lazy"><img src="assets/sde5-04.jpg" alt="Pink wave content on the LED riser, flanked by red light tubes" aria-hidden="true" loading="lazy"><img src="assets/sde5-05.jpg" alt="Arced pixel tubes in the foreground with truss and red light bars overhead" aria-hidden="true" loading="lazy"><img src="assets/sde5-06.jpg" alt="DJ booth framed by a ring of light and a triangle of beams" aria-hidden="true" loading="lazy"><img src="assets/sde5-07.jpg" alt="The rig seen from above, with video content and an orange wash" aria-hidden="true" loading="lazy"><img src="assets/sde5-08.jpg" alt="Overhead truss and fixtures lighting the crowd in cool white" aria-hidden="true" loading="lazy"><img src="assets/sde5-09.jpg" alt="Blue and magenta lasers fanning across the truss" aria-hidden="true" loading="lazy"><img src="assets/sde5-10.jpg" alt="Symmetrical green laser fan over the crowd" aria-hidden="true" loading="lazy"><img src="assets/sde5-11.jpg" alt="Video content styled as a TR-909 drum machine" aria-hidden="true" loading="lazy"><img src="assets/sde5-12.jpg" alt="Wave video content behind the DJ" aria-hidden="true" loading="lazy"></div></div>
 </div>
+<div class="step">
+<div class="copy"><div class="ed">6.0</div><p class="stage">Volcano</p><ul>
+          <li class="d"><i></i>Volcano production designer</li>
+          <li class="m"><i></i>Festival production lead</li>
+        </ul></div>
+<div class="media"><div class="frame r169 show" role="group" aria-label="Volcano 6.0 photos"><img class="on" src="assets/sde6-01.jpg" alt="Wide view of the Volcano stage from the back of the room, with an LED back wall and green side panels"><img src="assets/sde6-02.jpg" alt="Red lasers and vertical LED panels flanking the stage" aria-hidden="true" loading="lazy"><img src="assets/sde6-03.jpg" alt="The empty room before doors: white light poles and an angled LED screen" aria-hidden="true" loading="lazy"><img src="assets/sde6-04.jpg" alt="Angled truss lines and laser beams over the crowd, with the LED screen behind" aria-hidden="true" loading="lazy"><img src="assets/sde6-05.jpg" alt="Booth-side view of the angled LED screen and beams" aria-hidden="true" loading="lazy"><img src="assets/sde6-06.jpg" alt="Slatted red LED wall with a beam of light cutting through" aria-hidden="true" loading="lazy"><img src="assets/sde6-07.jpg" alt="Trapezoid LED stage glowing orange behind the crowd" aria-hidden="true" loading="lazy"><img src="assets/sde6-08.jpg" alt="White light lines and vertical panels in a cool blue palette" aria-hidden="true" loading="lazy"><img src="assets/sde6-09.jpg" alt="View from the booth: V-shaped white light lines over the crowd" aria-hidden="true" loading="lazy"><img src="assets/sde6-10.jpg" alt="Wide view of the room with thin light tubes and a slatted LED wall" aria-hidden="true" loading="lazy"></div></div>
+</div>
+<div class="step">
+<div class="copy"><div class="ed">7.0</div><p class="stage">Volcano</p><ul>
+          <li class="d"><i></i>Volcano production designer</li>
+          <li class="m"><i></i>Festival production lead</li>
+        </ul></div>
+<div class="media"><div class="frame r169 show" role="group" aria-label="Volcano 7.0 photos"><img class="on" src="assets/sde7-01.jpg" alt="Orange triangular video ceiling over a dense crowd, with red light lines down the walls"><img src="assets/sde7-02.jpg" alt="Teal and red beams crossing under an inverted triangle video ceiling" aria-hidden="true" loading="lazy"><img class="p" src="assets/sde7-03.jpg" alt="Portrait view of an orange chevron video ceiling over the crowd with beams" aria-hidden="true" loading="lazy"><img src="assets/sde7-04.jpg" alt="Pink and white beams angled under the inverted triangle video ceiling" aria-hidden="true" loading="lazy"><img src="assets/sde7-05.jpg" alt="Red light bars and blue beams over the floor under the video ceiling" aria-hidden="true" loading="lazy"><img class="p" src="assets/sde7-06.jpg" alt="Portrait view of the video ceiling over the crowd with white light columns" aria-hidden="true" loading="lazy"><img src="assets/sde7-07.jpg" alt="Red pools of light and blue beams along the room under the video ceiling" aria-hidden="true" loading="lazy"><img src="assets/sde7-08.jpg" alt="Purple and blue beams with ring fixtures on the floor under the video ceiling" aria-hidden="true" loading="lazy"><img class="p" src="assets/sde7-09.jpg" alt="Portrait view of golden beams spreading under a blue video ceiling" aria-hidden="true" loading="lazy"></div></div>
+</div>
+<div class="step">
+<div class="copy"><div class="ed">8.0</div><p class="stage">Volcano</p><ul>
+          <li class="d"><i></i>Volcano production designer</li>
+          <li class="m"><i></i>Production manager</li>
+        </ul></div>
+<div class="media"><div class="frame r169 show" role="group" aria-label="Volcano 8.0 photos"><img class="on" src="assets/v8-01.jpg" alt="Orange V-shaped light panels and angled screens over the crowd"><img src="assets/v8-02.jpg" alt="Red V-shaped panels and oval discs hanging over the crowd" aria-hidden="true" loading="lazy"><img src="assets/v8-03.jpg" alt="A grid of white LED lines above the stage, with circular logo discs on each side" aria-hidden="true" loading="lazy"><img src="assets/v8-04.jpg" alt="A large pink-lit oval disc with white light bars" aria-hidden="true" loading="lazy"><img src="assets/v8-05.jpg" alt="Diamond-shaped white light lines over the crowd" aria-hidden="true" loading="lazy"><img src="assets/v8-06.jpg" alt="Amber V-shaped panels and oval discs lit by beams" aria-hidden="true" loading="lazy"><img class="p" src="assets/v8-07.jpg" alt="Neon pink V-shaped light outlines above the stage" aria-hidden="true" loading="lazy"><img src="assets/v8-08.jpg" alt="Red beams crossing the room over the crowd" aria-hidden="true" loading="lazy"><img class="p" src="assets/v8-09.jpg" alt="Cyan and pink beams crossing angled panels" aria-hidden="true" loading="lazy"><img class="p" src="assets/v8-10.jpg" alt="The DJ with arms raised under orange and white beams" aria-hidden="true" loading="lazy"></div></div>
+</div>
+<div class="step">
+<div class="copy"><div class="ed">8.0</div><p class="stage">Tsunami</p><ul><li class="m"><i></i>Production manager</li></ul></div>
+<div class="media"><div class="frame r169 show" role="group" aria-label="Tsunami 8.0 photos"><img class="on" src="assets/t8-01.jpg" alt="Daylight view of the stage structure with red LED slats between two tall panels"><img src="assets/t8-02.jpg" alt="Long-exposure side view of the stage under a green sky" aria-hidden="true" loading="lazy"><img src="assets/t8-03.jpg" alt="Long-exposure front view of the striped structure under a pink sky" aria-hidden="true" loading="lazy"><img src="assets/t8-04.jpg" alt="Orange-lit LED slats framing the center screen" aria-hidden="true" loading="lazy"><img src="assets/t8-05.jpg" alt="Side view of the angled LED slats beside a large circular panel" aria-hidden="true" loading="lazy"><img src="assets/t8-06.jpg" alt="Green lasers over the striped structure, with circular logo panels on each side" aria-hidden="true" loading="lazy"><img src="assets/t8-07.jpg" alt="Purple light and haze around the striped structure" aria-hidden="true" loading="lazy"><img src="assets/t8-08.jpg" alt="Close view of the angled slats in magenta light" aria-hidden="true" loading="lazy"><img src="assets/t8-09.jpg" alt="Blue-lit side view of the angled structure over the crowd" aria-hidden="true" loading="lazy"><img src="assets/t8-10.jpg" alt="Red and pink light on the angled structure from the back of the crowd" aria-hidden="true" loading="lazy"></div></div>
+</div>
+<div class="step">
+<div class="copy"><div class="ed">9.0</div><p class="stage">Volcano</p><ul>
+          <li class="d"><i></i>Volcano production designer</li>
+          <li class="m"><i></i>Lead festival production manager</li>
+        </ul></div>
+<div class="media"><div class="frame r169 show" role="group" aria-label="Volcano 9.0 photos and renders"><img class="on" src="assets/sde9-01.jpg" alt="Red-lit overhead structure with a mirror ball and light bars above the SEISMIC booth"><img src="assets/sde9-02.jpg" alt="Lime green beams and marbled video panels hanging over the crowd" aria-hidden="true" loading="lazy"><img src="assets/rv9-01.jpg" alt="Volcano 9.0 render, far view, with mirror balls" aria-hidden="true" loading="lazy"><img src="assets/sde9-03.jpg" alt="A diamond of red light outlined in the overhead truss" aria-hidden="true" loading="lazy"><img src="assets/sde9-04.jpg" alt="Cool white LED bars hanging in a dark room" aria-hidden="true" loading="lazy"><img src="assets/rv9-02.jpg" alt="Volcano 9.0 render, far view" aria-hidden="true" loading="lazy"><img src="assets/sde9-05.jpg" alt="Pink and white beams around a chandelier-like overhead structure" aria-hidden="true" loading="lazy"><img src="assets/sde9-06.jpg" alt="Red and yellow LED bars and beams around the booth" aria-hidden="true" loading="lazy"><img src="assets/rv9-03.jpg" alt="Volcano 9.0 render, mid view, with mirror balls" aria-hidden="true" loading="lazy"><img src="assets/sde9-07.jpg" alt="Magenta and purple LED bars and beams over the crowd" aria-hidden="true" loading="lazy"><img src="assets/sde9-08.jpg" alt="Orange-lit stage with vertical white tubes and a layered overhead structure" aria-hidden="true" loading="lazy"><img src="assets/rv9-04.jpg" alt="Volcano 9.0 render, mid view" aria-hidden="true" loading="lazy"><img class="p" src="assets/sde9-09.jpg" alt="A magenta diamond structure with beams and tilted LED panels overhead" aria-hidden="true" loading="lazy"><img class="p" src="assets/sde9-10.jpg" alt="Blue-lit room with white LED bars angled over the booth" aria-hidden="true" loading="lazy"><img src="assets/rv9-05.jpg" alt="Volcano 9.0 render, close view, with mirror balls" aria-hidden="true" loading="lazy"><img class="p" src="assets/sde9-11.jpg" alt="Orange triangle structure glowing over the stage with the crowd below" aria-hidden="true" loading="lazy"><img class="p" src="assets/sde9-12.jpg" alt="A triangle of white LED bars over the booth, with purple fog" aria-hidden="true" loading="lazy"><img src="assets/rv9-06.jpg" alt="Volcano 9.0 render, close view" aria-hidden="true" loading="lazy"></div></div>
+</div>
+<div class="step">
+<div class="copy"><div class="ed">9.0</div><p class="stage">Frequency</p><ul>
+          <li class="d"><i></i>Frequency production designer</li>
+        </ul></div>
+<div class="media"><div class="frame r169 show" role="group" aria-label="Frequency 9.0 photos and renders"><img class="on" src="assets/f9-01.jpg" alt="Dusk view of the arched stage with a field of people in front"><img src="assets/f9-02.jpg" alt="The arched stage and vertical LED columns in daylight before doors" aria-hidden="true" loading="lazy"><img src="assets/rf9-01.jpg" alt="Frequency 9.0 render, far view, with lighting" aria-hidden="true" loading="lazy"><img src="assets/f9-03.jpg" alt="Yellow lasers crossing over the arched stage at dusk" aria-hidden="true" loading="lazy"><img src="assets/f9-04.jpg" alt="The arched stage with pink and purple content on the columns" aria-hidden="true" loading="lazy"><img src="assets/rf9-02.jpg" alt="Frequency 9.0 render, far view" aria-hidden="true" loading="lazy"><img src="assets/f9-05.jpg" alt="Blue marbled content on the logo columns behind the DJ" aria-hidden="true" loading="lazy"><img src="assets/f9-06.jpg" alt="Violet-lit arch with white columns over the crowd" aria-hidden="true" loading="lazy"><img src="assets/rf9-03.jpg" alt="Frequency 9.0 render, mid view, with lighting" aria-hidden="true" loading="lazy"><img src="assets/f9-07.jpg" alt="Rain lit by laser lines across the arch at night" aria-hidden="true" loading="lazy"><img src="assets/f9-08.jpg" alt="Green face content on the columns beneath the arch" aria-hidden="true" loading="lazy"><img src="assets/rf9-04.jpg" alt="Frequency 9.0 render, mid view" aria-hidden="true" loading="lazy"><img src="assets/f9-09.jpg" alt="The DJ in front of purple columns and warm lights" aria-hidden="true" loading="lazy"><img src="assets/f9-10.jpg" alt="Teal light on the arched ribs and white columns" aria-hidden="true" loading="lazy"><img src="assets/rf9-05.jpg" alt="Frequency 9.0 render, close view, with lighting" aria-hidden="true" loading="lazy"><img class="p" src="assets/f9-11.jpg" alt="The DJ with arms raised in front of blue-lit columns under the arch" aria-hidden="true" loading="lazy"><img class="p" src="assets/f9-12.jpg" alt="Columns showing a face in black and white behind the DJ" aria-hidden="true" loading="lazy"><img src="assets/rf9-06.jpg" alt="Frequency 9.0 render, close view" aria-hidden="true" loading="lazy"></div></div>
+</div>
+<div class="step">
+<div class="copy"><div class="ed">9.0</div><p class="stage">Tsunami</p><ul>
+          <li class="m"><i></i>Tsunami production manager</li>
+        </ul></div>
+<div class="media"><div class="frame r169 show" role="group" aria-label="Tsunami 9.0 photos and renders"><img class="on" src="assets/tsunami9-01.jpg" alt="Dusk view of the Tsunami stage with tilted LED totems and a truss DJ platform"><img src="assets/tsunami9-02.jpg" alt="Tsunami stage at dusk with beams fanning out from the totems" aria-hidden="true" loading="lazy"><img src="assets/rt9-01.jpg" alt="Tsunami 9.0 render, with lighting" aria-hidden="true" loading="lazy"><img src="assets/tsunami9-03.jpg" alt="Tilted LED totems standing against a cloudy sky before doors" aria-hidden="true" loading="lazy"><img src="assets/tsunami9-04.jpg" alt="Close view of the LED totems and truss around the DJ platform" aria-hidden="true" loading="lazy"><img src="assets/rt9-02.jpg" alt="Tsunami 9.0 render, with full lighting" aria-hidden="true" loading="lazy"><img src="assets/tsunami9-05.jpg" alt="Red lasers crossing over the Tsunami stage" aria-hidden="true" loading="lazy"><img src="assets/tsunami9-06.jpg" alt="A cyan laser fan over the stage at night" aria-hidden="true" loading="lazy"><img src="assets/rt9-03.jpg" alt="Tsunami 9.0 render, with lighting and video content" aria-hidden="true" loading="lazy"><img src="assets/tsunami9-07.jpg" alt="Green fog and beams around the stage, with logos on the truss" aria-hidden="true" loading="lazy"><img src="assets/tsunami9-08.jpg" alt="Purple lasers and haze over the stage" aria-hidden="true" loading="lazy"><img src="assets/rt9-04.jpg" alt="Tsunami 9.0 render, with lighting and video content, second version" aria-hidden="true" loading="lazy"><img src="assets/tsunami9-09.jpg" alt="Green cloud-like light and blue lasers above the stage" aria-hidden="true" loading="lazy"><img src="assets/tsunami9-10.jpg" alt="The stage seen from the side, with green content and teal beams" aria-hidden="true" loading="lazy"><img src="assets/rt9-05.jpg" alt="Tsunami 9.0 render, structure only, without lighting" aria-hidden="true" loading="lazy"><img class="p" src="assets/tsunami9-11.jpg" alt="A black diamond-shaped frame in front of the stage in daylight" aria-hidden="true" loading="lazy"><img class="p" src="assets/tsunami9-12.jpg" alt="Close view of an LED totem with a lattice of cyan light" aria-hidden="true" loading="lazy"></div></div>
+</div>
+<div class="ctr"><b>01</b> / 08</div>
+</div>
+<div class="trig" style="--i:0"></div><div class="trig" style="--i:1"></div><div class="trig" style="--i:2"></div><div class="trig" style="--i:3"></div><div class="trig" style="--i:4"></div><div class="trig" style="--i:5"></div><div class="trig" style="--i:6"></div><div class="trig" style="--i:7"></div>
+</div>
+  </div>
+</section>
 
+</main>
 
-    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
-    <script src="./assets/js/pageControl.js"></script>
+<footer class="in">
+  <a href="mailto:evan@boswood.net">evan@boswood.net</a>
+  <span>© 2026 Evan Boswood</span>
+</footer>
+
+<script>
+(function(){
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root=document.documentElement;
+  document.addEventListener('contextmenu',function(e){if(e.target.closest('img'))e.preventDefault()});
+  document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG')e.preventDefault()});
+  var chev={prev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+            next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'};
+
+  /* photo slideshows */
+  document.querySelectorAll('.show').forEach(function(box,n){
+    var im=box.querySelectorAll('img'),i=0,t=null,vis=false,hover=false;
+    if(im.length<2)return;
+    function live(){var s=box.closest('.step');return !s||s.classList.contains('on')}
+    function set(k){im[i].classList.remove('on');im[i].setAttribute('aria-hidden','true');i=(k+im.length)%im.length;im[i].classList.add('on');im[i].removeAttribute('aria-hidden')}
+    function sync(){clearInterval(t);t=null;if(!calm&&vis&&!hover&&live())t=setInterval(function(){set(i+1)},4000+(n%3)*500)}
+    function step(d){set(i+d);sync()}
+    ['prev','next'].forEach(function(d){
+      var b=document.createElement('button');b.type='button';b.className='nav '+d;
+      b.setAttribute('aria-label',d==='prev'?'Previous photo':'Next photo');b.innerHTML=chev[d];
+      b.addEventListener('click',function(){step(d==='prev'?-1:1)});box.appendChild(b);
+    });
+    box.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1)});
+    var x0=null;
+    box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+    box.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)step(dx<0?1:-1)},{passive:true});
+    new IntersectionObserver(function(e){vis=e[0].isIntersecting;sync()},{threshold:.25}).observe(box);
+    box.addEventListener('mouseenter',function(){hover=true;sync()});
+    box.addEventListener('mouseleave',function(){hover=false;sync()});
+    document.addEventListener('stepchange',sync);
+  });
+
+  /* pinned step sequences: scrolling swaps the image and text */
+  document.querySelectorAll('.steps').forEach(function(box){
+    var steps=box.querySelectorAll('.step'),trigs=box.querySelectorAll('.trig'),ctr=box.querySelector('.ctr b'),cur=-1;
+    function act(i){
+      if(i===cur)return;cur=i;
+      steps.forEach(function(s,k){s.classList.toggle('on',k===i)});
+      if(ctr)ctr.textContent=('0'+(i+1)).slice(-2);
+      document.dispatchEvent(new Event('stepchange'));
+    }
+    act(0);
+    if(calm)return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)act(+e.target.dataset.i)})},{rootMargin:'-50% 0px -50% 0px'});
+    trigs.forEach(function(t,k){t.dataset.i=k;io.observe(t)});
+  });
+
+  /* unmask-on-scroll for stage and layout photos */
+  var rv=document.querySelectorAll('.rv');
+  if(calm){rv.forEach(function(el){el.classList.add('in')})}
+  else{
+    var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}})},{threshold:.2});
+    rv.forEach(function(el){rio.observe(el)});
+  }
+
+  /* progress bar and hero zoom */
+  var hdr=document.querySelector('header');
+  function hh(){root.style.setProperty('--hh',hdr.offsetHeight+'px')}
+  hh();addEventListener('resize',hh);
+  var hero=document.querySelector('.hero'),tick=false;
+  function onScroll(){
+    var y=window.scrollY,doc=root.scrollHeight-innerHeight;
+    root.style.setProperty('--sp',doc>0?(y/doc).toFixed(4):0);
+    if(hero&&!calm)hero.style.setProperty('--hp',Math.min(1,Math.max(0,y/(hero.offsetHeight||1))).toFixed(3));
+    tick=false;
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+})();
+</script>
 </body>
-
 </html>
